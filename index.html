@@ -174,7 +174,7 @@ img,video,svg{display:block}
         <ul class="badges">
           <li class="badge">15K+ TikTok Audience</li>
           <li class="badge">Founder @ HIXZ Media</li>
-          <li class="badge">CS &amp; Google AI Certified</li>
+          <li class="badge">Google AI Certified</li>
         </ul>
         <div class="ctas">
           <a href="#work" data-jump="media" class="btn btn-p">View Video &amp; Photo Work <svg class="ic"><use href="#i-arrow"/></svg></a>
@@ -333,10 +333,23 @@ img,video,svg{display:block}
 .exp h3{margin-top:12px;font-size:18px}
 .exp .d{margin-top:12px;font-size:15px;line-height:1.65}
 .list{display:grid;gap:8px;margin-top:16px;padding-top:16px;border-top:1px solid var(--hixz-border);font-size:15px}
-.certs{margin-top:16px;border-top:1px solid var(--hixz-border);font-size:15px}
-.certs li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--hixz-border)}
-.exp .link{min-height:44px;margin-top:auto;padding-top:20px}
-@media(min-width:768px){.exp{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}}
+.sub{margin-top:56px}
+.certs{display:grid;gap:16px;margin-top:20px}
+.cert{display:flex;flex-direction:column;padding:24px}
+.cert h4{margin-top:12px;font-size:18px}
+.facts{display:grid;gap:6px;margin-top:16px;padding-top:16px;border-top:1px solid var(--hixz-border);font-size:15px}
+.facts li{display:flex;justify-content:space-between;gap:12px}
+.facts li span:first-child{color:var(--hixz-text-soft)}
+.facts li span:last-child{text-align:right}
+.cert .acts{flex-wrap:wrap}
+.courses{margin-top:16px;border-top:1px solid var(--hixz-border)}
+.courses summary{display:flex;align-items:center;justify-content:space-between;min-height:48px;cursor:pointer;list-style:none;font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:1.5px;color:var(--hixz-accent)}
+.courses summary::-webkit-details-marker{display:none}
+.courses summary::after{content:"+";font-size:20px}
+.courses[open] summary::after{content:"−"}
+.courses li{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;border-top:1px solid var(--hixz-border);font-size:15px}
+.courses .link{font-size:12px}
+@media(min-width:768px){.exp{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.certs{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:start}}
 </style>
 <section id="experience" class="sec">
   <div class="wrap">
@@ -346,8 +359,8 @@ img,video,svg{display:block}
       <article class="card-p">
         <p class="lbl">Founder</p>
         <h3 class="hd">HIXZ Digital Media</h3>
-        <p class="d soft">Short-form promo ads and commercial photography for local businesses, built on running my own 15K+ TikTok audience.</p>
-        <ul class="list"><li>Vertical promo edits, 30–60s</li><li>Food, venue &amp; lifestyle photography</li><li>Cut for TikTok, Reels &amp; Shorts</li></ul>
+        <p class="d soft">Short-form promo ads and photography for local businesses, built on running my own 15K+ TikTok audience.</p>
+        <ul class="list"><li>Vertical promo edits, 30–60s</li><li>Adventure, portrait &amp; landscape photography</li><li>Cut for TikTok, Reels &amp; Shorts</li></ul>
       </article>
       <article class="card-p">
         <p class="lbl">Builder</p>
@@ -355,15 +368,43 @@ img,video,svg{display:block}
         <p class="d soft">GitHub builds, hand-written HTML/CSS/JS and AI-assisted workflows that ship fast without cutting corners.</p>
         <ul class="list"><li>Static sites on GitHub Pages</li><li>HTML, CSS &amp; JavaScript</li><li>Claude, ChatGPT &amp; Gemini workflows</li></ul>
       </article>
+      <!-- SWAP: education — update the grade each school year -->
       <article class="card-p">
-        <p class="lbl">Verified</p>
-        <h3 class="hd">Certificates</h3>
-        <!-- SWAP: list each certificate by its exact name; add more <li> rows as needed -->
-        <ul class="certs">
-          <li><span>Google AI Certificate</span><span class="soft">Coursera</span></li>
-          <li><span>Red Cross First Aid</span><span class="soft">Medical</span></li>
-        </ul>
-        <a data-link="linkedin" class="link">View on LinkedIn <svg class="ic"><use href="#i-arrow"/></svg></a>
+        <p class="lbl">Education</p>
+        <h3 class="hd">HAVO · Educampus</h3>
+        <p class="d soft">Senior general secondary education in Aruba, combined with running HIXZ and freelance work.</p>
+        <ul class="facts"><li><span>Currently</span><span>10th grade</span></li><li><span>Expected graduation</span><span>2028</span></li><li><span>Location</span><span>Aruba</span></li></ul>
+      </article>
+    </div>
+
+    <div class="row sub"><h3 class="hd h3">Certificates</h3><a data-link="linkedin" class="link small">Also on LinkedIn →</a></div>
+    <div class="certs">
+      <article class="card-p cert">
+        <p class="lbl">Google · Coursera · 8-course program</p>
+        <h4 class="hd">Google AI Professional Certificate</h4>
+        <p class="d soft" style="margin-top:12px;font-size:15px;line-height:1.65">Hands-on AI for brainstorming, research, writing, content creation, data analysis, and building and deploying apps.</p>
+        <ul class="facts"><li><span>Completed</span><span>Sep 2026</span></li><li><span>Issued by</span><span>Google, via Coursera</span></li></ul>
+        <div class="acts" style="margin-top:20px;padding-top:0"><a class="btn btn-p btn-sm" href="https://coursera.org/verify/professional-cert/QHAKQ3LSS190" target="_blank" rel="noopener">Verify certificate</a></div>
+        <details class="courses">
+          <summary>All 8 courses</summary>
+          <ul>
+            <li><span>AI Fundamentals</span><a class="link" href="https://coursera.org/verify/1WTIITFJWA8I" target="_blank" rel="noopener">Verify</a></li>
+            <li><span>AI for Brainstorming and Planning</span><a class="link" href="https://coursera.org/verify/J7Q0MQPYD54I" target="_blank" rel="noopener">Verify</a></li>
+            <li><span>AI for Research and Insights</span><a class="link" href="https://coursera.org/verify/FWMLC8O1LOXA" target="_blank" rel="noopener">Verify</a></li>
+            <li><span>AI for Writing and Communicating</span><a class="link" href="https://coursera.org/verify/PUHJKOZ5LUMI" target="_blank" rel="noopener">Verify</a></li>
+            <li><span>AI for Content Creation</span><a class="link" href="https://coursera.org/verify/RZPNWGGT1FOE" target="_blank" rel="noopener">Verify</a></li>
+            <li><span>AI for Data Analysis</span><a class="link" href="https://coursera.org/verify/RYAT8T51X0UW" target="_blank" rel="noopener">Verify</a></li>
+            <li><span>AI for App Building</span><a class="link" href="https://coursera.org/verify/B0VUZGLMECGO" target="_blank" rel="noopener">Verify</a></li>
+            <li><span>AI for App Deployment</span><a class="link" href="https://coursera.org/verify/JDGO5O6NLMX1" target="_blank" rel="noopener">Verify</a></li>
+          </ul>
+        </details>
+      </article>
+      <!-- First aid: valid until Mar 2028 — renew before then and update the dates -->
+      <article class="card-p cert">
+        <p class="lbl">American Red Cross</p>
+        <h4 class="hd">Adult &amp; Pediatric First Aid / CPR / AED</h4>
+        <ul class="facts"><li><span>Completed</span><span>Mar 2026</span></li><li><span>Valid until</span><span>Mar 2028</span></li><li><span>Certificate ID</span><span>C291D22471</span></li></ul>
+        <div class="acts" style="margin-top:20px;padding-top:0"><a class="btn btn-g btn-sm" href="https://www.redcross.org/take-a-class/digital-certificate" target="_blank" rel="noopener">Look up by ID</a></div>
       </article>
     </div>
   </div>
@@ -479,7 +520,7 @@ button.cbox:hover .copy-i{background:var(--hixz-accent)}
   // Everything on the page (buttons, bar, footer) reads from here.
   const CONFIG = {
     email:     'bookhixz@gmail.com',   // SWAP if you want a personal address
-    whatsapp:  '2970000000',           // SWAP: country code + number, digits only (Aruba = 297)
+    whatsapp:  '2976616966',           // country code + number, digits only (Aruba = 297)
     tiktok:    'https://www.tiktok.com/@hixzofficial',
     instagram: 'https://www.instagram.com/hixzofficial',
     youtube:   'https://www.youtube.com/@hixzofficial',
