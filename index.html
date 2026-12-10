@@ -86,8 +86,11 @@ img,video,svg{display:block}
     index.html
     assets/
       hero.jpg                                   ← background photo behind your name (1600–1920px wide, under ~300 KB)
-      video1.mp4  video2.mp4  video3.mp4         ← 9:16 promo edits (H.264 MP4, 1080x1920, aim for under ~15 MB each)
-      video1-poster.jpg  video2-poster.jpg  video3-poster.jpg  ← optional: first frame as JPG, shows instantly
+      videos/
+        hixz-promo.mp4 + hixz-promo-poster.jpg   ← featured promo, plays with sound when tapped (keep under ~20 MB)
+        my-story.mp4                             ← vertical "my story" video, plays with sound from the top section
+        hero-loop.mp4 + hero-loop-poster.jpg     ← silent 5s preview of my-story.mp4 (9:16)
+        name.mp4 + name-poster.jpg               ← silent scenery loops (3–8s, 1280px wide, ~1–1.5 MB each)
       photos/
         name-sm.jpg                              ← small version for the grid (800px wide, ~40–90 KB)
         name.jpg                                 ← full version for the photo viewer (1920px wide)
@@ -179,11 +182,12 @@ img,video,svg{display:block}
         </div>
       </div>
 
-      <!-- SWAP: hero showreel. Reuses video1 by default — point both paths at e.g. assets/showreel.mp4 if you cut a dedicated reel -->
-      <button type="button" class="reel" data-video="assets/video1.mp4" data-title="Showreel">
-        <div class="media" data-src="assets/video1.mp4" data-kind="video">
-          <video class="inview" muted loop playsinline preload="metadata" poster="assets/video1-poster.jpg"><source src="assets/video1.mp4" type="video/mp4"></video>
-          <div class="reel-cap"><p class="hd">Showreel</p><p class="soft"><svg class="ic"><use href="#i-play"/></svg>Tap to play with sound</p></div>
+      <!-- SWAP: hero video — hero-loop.mp4 is a silent 5s preview; tapping opens the full my-story.mp4 with sound -->
+      <button type="button" class="reel" data-video="assets/videos/my-story.mp4" data-title="My story — why I started HIXZ">
+        <div class="media" data-src="assets/videos/hero-loop.mp4" data-kind="video">
+          <video class="inview" muted loop playsinline preload="metadata" poster="assets/videos/hero-loop-poster.jpg"><source src="assets/videos/hero-loop.mp4" type="video/mp4"></video>
+          <span class="chip">0:35</span>
+          <div class="reel-cap"><p class="hd">My story</p><p class="soft"><svg class="ic"><use href="#i-play"/></svg>Why I started HIXZ · tap for sound</p></div>
         </div>
       </button>
     </div>
@@ -200,12 +204,14 @@ img,video,svg{display:block}
 .tabs [role=tab][aria-selected=true]{background:var(--hixz-accent);color:var(--hixz-text)}
 .tabs .n{margin-left:6px;opacity:.65}
 .grp{margin-top:56px}
-.snap{display:flex;gap:12px;margin:20px -20px 0;padding:0 20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;scrollbar-width:none}
-.snap::-webkit-scrollbar{display:none}
-.snap>*{flex:0 0 66%;scroll-snap-align:start}
-.vmedia{aspect-ratio:9/16;border-radius:12px;border:1px solid var(--hixz-border)}
-.vt{margin-top:12px;font-weight:600}
-.vs{margin-top:4px}
+.feature{display:grid;margin-top:20px;overflow:hidden}
+.feature .fvid{display:block;width:100%}
+.feature .media{aspect-ratio:16/9}
+.feature .fbody{display:flex;flex-direction:column;padding:24px}
+.feature h4{margin-top:12px;font-size:19px}
+.feature .d{margin-top:12px;font-size:15px;line-height:1.65}
+.loops{display:grid;gap:12px;margin-top:20px}
+.loops .media{aspect-ratio:16/9;border-radius:12px;border:1px solid var(--hixz-border)}
 .play{position:absolute;left:12px;bottom:12px;z-index:2;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:rgba(5,10,6,.8)}
 .card:hover .play{background:var(--hixz-accent)}
 .chip{position:absolute;right:10px;top:10px;z-index:2;padding:6px 10px;border-radius:8px;background:rgba(5,10,6,.8);font-weight:600;font-size:12px;letter-spacing:1px}
@@ -228,7 +234,9 @@ img,video,svg{display:block}
 @media(min-width:768px){
   .work-head{flex-direction:row;align-items:flex-end;justify-content:space-between}
   .tabs{margin:0;padding:4px;border:1px solid var(--hixz-border);border-radius:50px;background:var(--hixz-panel)}
-  .snap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:20px 0 0;padding:0;overflow:visible}
+  .feature{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
+  .feature .fbody{justify-content:center;padding:32px}
+  .loops{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
   .photos{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
   .projects{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 }
@@ -247,45 +255,35 @@ img,video,svg{display:block}
       </div>
     </div>
 
-    <!-- ---- Vertical promo videos (9:16) ---- -->
+    <!-- ---- Videos ---- -->
     <div data-group="video" class="grp" style="margin-top:48px">
-      <div class="row"><h3 class="hd h3">Promo edits</h3><span class="small soft">30–60s vertical · tap for sound</span></div>
-      <div class="snap">
-        <!-- SWAP: video 1 — assets/video1.mp4 (+ optional assets/video1-poster.jpg). Edit title, client and length below. -->
-        <article class="card" data-item>
-          <button type="button" style="display:block;width:100%" data-video="assets/video1.mp4" data-title="Beachfront restaurant — menu launch">
-            <div class="media vmedia" data-src="assets/video1.mp4" data-kind="video">
-              <video class="inview" muted loop playsinline preload="metadata" poster="assets/video1-poster.jpg"><source src="assets/video1.mp4" type="video/mp4"></video>
-              <span class="chip">0:45</span><span class="play"><svg class="ic"><use href="#i-play"/></svg></span>
-            </div>
-          </button>
-          <h4 class="vt">Beachfront restaurant — menu launch</h4>
-          <p class="lbl vs">Food promo · Reels &amp; TikTok</p>
-        </article>
-        <!-- SWAP: video 2 — assets/video2.mp4 -->
-        <article class="card" data-item>
-          <button type="button" style="display:block;width:100%" data-video="assets/video2.mp4" data-title="Boutique venue — weekend teaser">
-            <div class="media vmedia" data-src="assets/video2.mp4" data-kind="video">
-              <video class="inview" muted loop playsinline preload="metadata" poster="assets/video2-poster.jpg"><source src="assets/video2.mp4" type="video/mp4"></video>
-              <span class="chip">0:30</span><span class="play"><svg class="ic"><use href="#i-play"/></svg></span>
-            </div>
-          </button>
-          <h4 class="vt">Boutique venue — weekend teaser</h4>
-          <p class="lbl vs">Venue promo · Instagram Reels</p>
-        </article>
-        <!-- SWAP: video 3 — assets/video3.mp4 -->
-        <article class="card" data-item>
-          <button type="button" style="display:block;width:100%" data-video="assets/video3.mp4" data-title="HIXZ — guided hike promo">
-            <div class="media vmedia" data-src="assets/video3.mp4" data-kind="video">
-              <video class="inview" muted loop playsinline preload="metadata" poster="assets/video3-poster.jpg"><source src="assets/video3.mp4" type="video/mp4"></video>
-              <span class="chip">1:00</span><span class="play"><svg class="ic"><use href="#i-play"/></svg></span>
-            </div>
-          </button>
-          <h4 class="vt">HIXZ — guided hike promo</h4>
-          <p class="lbl vs">Brand promo · TikTok &amp; Shorts</p>
-        </article>
+      <div class="row"><h3 class="hd h3">Promo edits</h3><span class="small soft">Tap to watch with sound</span></div>
+      <!-- SWAP: featured promo — assets/videos/hixz-promo.mp4 + hixz-promo-poster.jpg. Copy this <article> to add another promo. -->
+      <article class="card-p feature" data-item>
+        <button type="button" class="card fvid" data-video="assets/videos/hixz-promo.mp4" data-ratio="wide" data-title="HIXZ — Aruba's cinematic hiking experience">
+          <div class="media" data-src="assets/videos/hixz-promo-poster.jpg" data-kind="video">
+            <img src="assets/videos/hixz-promo-poster.jpg" alt="HIXZ logo over a rocky Aruba coastline" loading="lazy" decoding="async">
+            <span class="chip">0:41</span><span class="play"><svg class="ic"><use href="#i-play"/></svg></span>
+          </div>
+        </button>
+        <div class="fbody">
+          <p class="lbl">Brand promo · HIXZ</p>
+          <h4 class="hd">Aruba's cinematic hiking experience</h4>
+          <p class="d soft">A 41-second promo for my guided-hiking business: trail footage, on-camera guest interviews and a branded end card, filmed with my team.</p>
+          <ul class="tags"><li class="tag">Filming</li><li class="tag">Editing</li><li class="tag">Interviews</li><li class="tag">Branding</li></ul>
+        </div>
+      </article>
+
+      <div class="row" style="margin-top:40px"><h3 class="hd h3">Scenery loops</h3><span class="small soft">Filmed with my team across Aruba</span></div>
+      <div class="loops">
+        <!-- SWAP: scenery loops — silent, 3–8s, 16:9. Each needs name.mp4 + name-poster.jpg in assets/videos/ -->
+        <figure class="card" data-item><div class="media" data-src="assets/videos/cave-reveal.mp4" data-kind="video">
+          <video class="inview" muted loop playsinline preload="none" poster="assets/videos/cave-reveal-poster.jpg" aria-label="Walking from a cliff face into a sunlit cave"><source src="assets/videos/cave-reveal.mp4" type="video/mp4"></video><span class="cap">Cave reveal</span></div></figure>
+        <figure class="card" data-item><div class="media" data-src="assets/videos/cactus-trail.mp4" data-kind="video">
+          <video class="inview" muted loop playsinline preload="none" poster="assets/videos/cactus-trail-poster.jpg" aria-label="Hikers walking a cactus-lined trail"><source src="assets/videos/cactus-trail.mp4" type="video/mp4"></video><span class="cap">Cactus trail</span></div></figure>
+        <figure class="card" data-item><div class="media" data-src="assets/videos/shaded-trail.mp4" data-kind="video">
+          <video class="inview" muted loop playsinline preload="none" poster="assets/videos/shaded-trail-poster.jpg" aria-label="Hikers walking through a shaded forest trail"><source src="assets/videos/shaded-trail.mp4" type="video/mp4"></video><span class="cap">Shaded trail</span></div></figure>
       </div>
-      <p class="small soft" style="margin-top:16px;opacity:.7">Sample titles — replace with your real clients.</p>
     </div>
 
     <!-- ---- Photography (photo viewer) ---- -->
@@ -449,6 +447,7 @@ button.cbox:hover .copy-i{background:var(--hixz-accent)}
 .mbtn:hover{background:var(--hixz-accent)}
 .vbox{width:min(92vw,calc(78vh*9/16));aspect-ratio:9/16;margin:auto;border-radius:12px;background:#000}
 .vbox>video{object-fit:contain}
+.vbox.wide{width:min(94vw,calc(78vh*16/9));aspect-ratio:16/9}
 .lbtrack{flex:1;min-height:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .lbtrack::-webkit-scrollbar{display:none}
 .slide{flex:0 0 100%;height:100%;padding:8px 16px;scroll-snap-align:center;display:grid;place-items:center}
@@ -579,7 +578,12 @@ button.cbox:hover .copy-i{background:var(--hixz-accent)}
       img.addEventListener('load', () => m.classList.remove('is-missing'));
       if (img.getAttribute('src') && img.complete && !img.naturalWidth) m.classList.add('is-missing');
     }
-    if (s) { s.addEventListener('error', () => m.classList.add('is-missing')); if (vid.networkState === 3) m.classList.add('is-missing'); }
+    if (s) {
+      // Only show the placeholder if the file really isn't there (a hiccup while loading shouldn't hide a real video)
+      const check = () => fetch(s.src, { method: 'HEAD' }).then(r => { if (!r.ok) m.classList.add('is-missing'); }).catch(() => m.classList.add('is-missing'));
+      s.addEventListener('error', check); if (vid.networkState === 3) check();
+      vid.addEventListener('loadeddata', () => m.classList.remove('is-missing'));
+    }
   });
 
   // --- Muted loops play only while on screen (saves battery + data) ---
@@ -623,7 +627,7 @@ button.cbox:hover .copy-i{background:var(--hixz-accent)}
   // Video player — opens with sound
   vp.addEventListener('error', () => { if (vp.getAttribute('src')) vbox.classList.add('is-missing'); });
   $$('[data-video]').forEach(b => b.addEventListener('click', () => {
-    vbox.classList.remove('is-missing'); vbox.querySelector('.ph code').textContent = b.dataset.video;
+    vbox.classList.remove('is-missing'); vbox.classList.toggle('wide', b.dataset.ratio === 'wide'); vbox.querySelector('.ph code').textContent = b.dataset.video;
     $('#vtitle').textContent = b.dataset.title || '';
     vp.src = b.dataset.video; vp.muted = false; openModal(vm); vp.play().catch(() => {});
   }));
