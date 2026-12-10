@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marnix van Pelt — Portfolio</title>
+<meta name="claude:search" content="A dark, photo-led one-page portfolio for a content creator, video editor and web builder. Visitors play vertical promo videos, open a photo viewer, filter work by type and copy an email or open WhatsApp to get in touch. Deep forest-green background, heavy uppercase headings and green pill buttons; like a creator's personal site or digital resume.">
+<meta name="description" content="Marnix van Pelt — digital content creator, video editor and web builder based in Aruba.">
+<meta name="theme-color" content="#1E2B22">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ---------- HIXZ design system ---------- */
+:root {
+  --hixz-bg: #1E2B22;
+  --hixz-accent: #5EA66E;
+  --hixz-accent-hover: #4A8559;
+  --hixz-accent-light: #8DD49D;
+  --hixz-panel: #050A06;
+  --hixz-deep: #1B3022;
+  --hixz-slate: #2B3036;
+  --hixz-text: #FFFFFF;
+  --hixz-text-soft: rgba(255, 255, 255, 0.8);
+  --hixz-border: rgba(255, 255, 255, 0.08);
+  --hixz-glow: rgba(94, 166, 110, 0.45);
+  --hixz-overlay: linear-gradient(135deg, rgba(30, 43, 34, 0.82), rgba(43, 48, 54, 0.90));
+  --font-heading: 'Archivo Black', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  color-scheme: dark;
+}
+
+/* ---------- Base ---------- */
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+html.lock{overflow:hidden}
+body{margin:0;background:var(--hixz-bg);color:var(--hixz-text);font:400 16px/1.6 var(--font-body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,h4,p,ul,figure{margin:0}
+ul{padding:0;list-style:none}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+img,video,svg{display:block}
+:focus-visible{outline:2px solid var(--hixz-accent-light);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ---------- Shared pieces ---------- */
+.ic{width:1.15em;height:1.15em;flex:none}
+.wrap{max-width:1152px;margin:0 auto;padding:0 20px}
+.sec{padding:64px 0;border-top:1px solid var(--hixz-border)}
+.hd{font-family:var(--font-heading);font-weight:400;text-transform:uppercase;letter-spacing:1px;line-height:1.05}
+.h2{font-size:clamp(1.9rem,6vw,3rem);margin-top:12px}
+.h3{font-size:17px}
+.lbl{font-weight:600;font-size:12px;line-height:1.4;text-transform:uppercase;letter-spacing:.2em;color:var(--hixz-accent-light)}
+.soft{color:var(--hixz-text-soft)}
+.small{font-size:13px}
+.row{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px}
+.link{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:1.5px;color:var(--hixz-accent)}
+.link:hover{color:var(--hixz-accent-light)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:0 26px;border-radius:50px;font-weight:700;font-size:14px;line-height:1;text-transform:uppercase;letter-spacing:1.5px;text-align:center;transition:background-color .15s,border-color .15s}
+.btn-p{background:var(--hixz-accent);color:var(--hixz-text);box-shadow:0 8px 24px var(--hixz-glow)}
+.btn-p:hover{background:var(--hixz-accent-hover)}
+.btn-g{background:var(--hixz-panel);border:1px solid var(--hixz-border)}
+.btn-g:hover{background:var(--hixz-deep);border-color:var(--hixz-accent)}
+.btn-sm{flex:1;min-height:44px;padding:0 16px;font-size:12px}
+.card-p{background:var(--hixz-panel);border:1px solid var(--hixz-border);border-radius:12px}
+
+/* ---------- Media tiles + placeholders ---------- */
+.media{position:relative;overflow:hidden;background:var(--hixz-panel)}
+.media>img,.media>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.media.is-missing>img,.media.is-missing>video{display:none}
+.ph{display:none;position:absolute;inset:0;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;text-align:center;color:var(--hixz-text-soft);font-size:13px;background:var(--hixz-overlay),var(--hixz-panel)}
+.media.is-missing .ph{display:flex}
+.ph .ic{width:42px;height:42px;padding:11px;border-radius:50%;background:rgba(94,166,110,.18);color:var(--hixz-accent-light)}
+.ph code{font:600 12px var(--font-body);color:var(--hixz-text);overflow-wrap:anywhere}
+
+@media(min-width:768px){.sec{padding:96px 0}}
+</style>
+</head>
+<body>
+<!--
+  ============================================================
+  HOW TO ADD YOUR FILES (GitHub Pages)
+  Put this file and an "assets" folder side by side in your repo:
+
+    index.html
+    assets/
+      hero.jpg                                   ← background photo behind your name (1600–1920px wide, under ~300 KB)
+      video1.mp4  video2.mp4  video3.mp4         ← 9:16 promo edits (H.264 MP4, 1080x1920, aim for under ~15 MB each)
+      video1-poster.jpg  video2-poster.jpg  video3-poster.jpg  ← optional: first frame as JPG, shows instantly
+      photos/
+        name-sm.jpg                              ← small version for the grid (800px wide, ~40–90 KB)
+        name.jpg                                 ← full version for the photo viewer (1920px wide)
+
+  Photos are listed in the PHOTOS array at the bottom — the first 3 show by default, the rest sit behind "See more".
+  Every spot to swap is marked with "SWAP" in a comment. Contact links live in CONFIG at the bottom.
+  Until a file exists, a placeholder shows its path instead — so nothing ever looks broken.
+  ============================================================
+-->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></symbol>
+  <symbol id="i-img" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></g></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></g></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M4 12a8 8 0 1 1 3.3 6.5L4 19.6l1.1-3.2A7.9 7.9 0 0 1 4 12z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="m15 6-6 6 6 6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="m9 6 6 6-6 6"/></symbol>
+</svg>
+
+<!-- ============ HEADER ============ -->
+<style>
+.hdr{position:sticky;top:0;z-index:30;background:rgba(30,43,34,.97);border-bottom:1px solid var(--hixz-border)}
+.hdr .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-size:20px}
+.nav{display:flex;align-items:center;gap:24px;font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:1.5px;color:var(--hixz-text-soft)}
+.nav a:hover{color:var(--hixz-accent-light)}
+.nav .opt{display:none}
+.nav .hire{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:1px solid var(--hixz-accent);border-radius:50px;color:var(--hixz-text)}
+.nav .hire:hover{background:var(--hixz-accent);color:var(--hixz-text)}
+@media(min-width:640px){.nav .opt{display:inline}}
+</style>
+<header class="hdr">
+  <div class="wrap">
+    <a href="#top" class="hd logo">Marnix<span style="color:var(--hixz-accent)">.</span></a>
+    <nav class="nav">
+      <a href="#work" class="opt">Work</a>
+      <a href="#experience" class="opt">Experience</a>
+      <a href="#contact" class="hire">Hire me</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<!-- ============ HERO ============ -->
+<style>
+/* SWAP: hero background photo — assets/hero.jpg. Darker at the top-left where the name sits, fading into the page at the bottom. */
+.hero{background:linear-gradient(180deg,rgba(30,43,34,0) 60%,var(--hixz-bg) 100%),linear-gradient(100deg,rgba(30,43,34,.86) 0%,rgba(30,43,34,.6) 45%,rgba(43,48,54,.28) 100%),url("assets/hero.jpg") 50% 30%/cover no-repeat,var(--hixz-deep)}
+@media(max-width:767px){.hero{background:linear-gradient(180deg,rgba(30,43,34,.55) 0%,rgba(30,43,34,.82) 45%,var(--hixz-bg) 100%),url("assets/hero.jpg") 50% 0/auto 62% no-repeat,var(--hixz-bg)}}
+.hero .wrap{padding-top:48px;padding-bottom:64px}
+.h1{font-size:clamp(2.6rem,12vw,7rem);line-height:.95;margin-top:20px}
+.hero-grid{display:grid;gap:48px;margin-top:40px}
+.role{max-width:36rem;font-weight:700;font-size:17px;line-height:1.35;text-transform:uppercase;letter-spacing:2px;text-wrap:balance}
+.intro{max-width:32rem;margin-top:16px;font-size:17px;line-height:1.65}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.badge{display:inline-flex;align-items:center;gap:9px;padding:10px 16px;border:1px solid var(--hixz-border);border-radius:50px;background:rgba(5,10,6,.75);font-weight:600;font-size:12px;line-height:1;text-transform:uppercase;letter-spacing:1px;white-space:nowrap}
+.badge::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--hixz-accent-light)}
+.ctas{display:flex;flex-direction:column;gap:12px;margin-top:36px}
+.reel{display:block;width:min(70vw,300px);margin:0 auto}
+.reel .media{aspect-ratio:9/16;border-radius:12px;border:1px solid var(--hixz-border);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.reel-cap{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:64px 16px 16px;background:linear-gradient(to top,rgba(5,10,6,.9),transparent);pointer-events:none}
+.reel-cap .hd{font-size:16px}
+.reel-cap p+p{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:13px}
+@media(min-width:640px){.ctas{flex-direction:row}}
+@media(min-width:768px){
+  .hero .wrap{padding-top:80px;padding-bottom:96px}
+  .hero-grid{grid-template-columns:minmax(0,1fr) 300px;align-items:end;gap:64px}
+  .role{font-size:20px}
+  .reel{width:100%}
+}
+</style>
+<section class="hero">
+  <div class="wrap">
+    <p class="lbl">Based in Aruba · Open for work</p>
+    <h1 class="hd h1">Marnix<br>van Pelt</h1>
+
+    <div class="hero-grid">
+      <div>
+        <p class="role">Digital Content Creator, Video Editor &amp; Web Builder</p>
+        <p class="intro soft">Short-form promo ads, commercial photography and fast websites for local businesses — shot, edited and built by one person.</p>
+        <ul class="badges">
+          <li class="badge">15K+ TikTok Audience</li>
+          <li class="badge">Founder @ HIXZ Media</li>
+          <li class="badge">CS &amp; Google AI Certified</li>
+        </ul>
+        <div class="ctas">
+          <a href="#work" data-jump="media" class="btn btn-p">View Video &amp; Photo Work <svg class="ic"><use href="#i-arrow"/></svg></a>
+          <a href="#contact" class="btn btn-g">Contact / Hire Me</a>
+        </div>
+      </div>
+
+      <!-- SWAP: hero showreel. Reuses video1 by default — point both paths at e.g. assets/showreel.mp4 if you cut a dedicated reel -->
+      <button type="button" class="reel" data-video="assets/video1.mp4" data-title="Showreel">
+        <div class="media" data-src="assets/video1.mp4" data-kind="video">
+          <video class="inview" muted loop playsinline preload="metadata" poster="assets/video1-poster.jpg"><source src="assets/video1.mp4" type="video/mp4"></video>
+          <div class="reel-cap"><p class="hd">Showreel</p><p class="soft"><svg class="ic"><use href="#i-play"/></svg>Tap to play with sound</p></div>
+        </div>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WORK ============ -->
+<style>
+.work-head{display:flex;flex-direction:column;gap:24px}
+.tabs{display:flex;gap:4px;overflow-x:auto;margin:0 -20px;padding:0 20px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs [role=tab]{flex:none;min-height:44px;padding:0 18px;border-radius:50px;font-weight:600;font-size:12px;line-height:1;text-transform:uppercase;letter-spacing:1.5px;color:var(--hixz-text-soft)}
+.tabs [role=tab]:hover{color:var(--hixz-accent-light)}
+.tabs [role=tab][aria-selected=true]{background:var(--hixz-accent);color:var(--hixz-text)}
+.tabs .n{margin-left:6px;opacity:.65}
+.grp{margin-top:56px}
+.snap{display:flex;gap:12px;margin:20px -20px 0;padding:0 20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;scrollbar-width:none}
+.snap::-webkit-scrollbar{display:none}
+.snap>*{flex:0 0 66%;scroll-snap-align:start}
+.vmedia{aspect-ratio:9/16;border-radius:12px;border:1px solid var(--hixz-border)}
+.vt{margin-top:12px;font-weight:600}
+.vs{margin-top:4px}
+.play{position:absolute;left:12px;bottom:12px;z-index:2;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:rgba(5,10,6,.8)}
+.card:hover .play{background:var(--hixz-accent)}
+.chip{position:absolute;right:10px;top:10px;z-index:2;padding:6px 10px;border-radius:8px;background:rgba(5,10,6,.8);font-weight:600;font-size:12px;letter-spacing:1px}
+.photos{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:20px}
+.photos .media{aspect-ratio:16/9;border-radius:12px;border:1px solid var(--hixz-border)}
+.photos .extra{display:none}
+.photos.open .extra{display:block}
+.more{display:flex;width:100%;margin-top:16px}
+@media(min-width:560px){.photos{grid-template-columns:repeat(2,minmax(0,1fr))}.more{width:fit-content;margin-inline:auto}}
+.cap{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:40px 14px 12px;background:linear-gradient(to top,rgba(5,10,6,.9),transparent);font-weight:600;font-size:11px;line-height:1.35;text-transform:uppercase;letter-spacing:1.5px}
+.projects{display:grid;gap:16px;margin-top:20px}
+.pj{display:flex;flex-direction:column;padding:24px}
+.pj h4{margin-top:12px;font-size:19px}
+.pj .d{margin-top:12px;font-size:15px;line-height:1.65}
+.pj b{font-weight:600;color:var(--hixz-text)}
+.pj.sample{border-style:dashed}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
+.tag{padding:6px 12px;border:1px solid var(--hixz-border);border-radius:50px;background:var(--hixz-deep);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--hixz-accent-light)}
+.acts{display:flex;gap:8px;margin-top:auto;padding-top:24px}
+@media(min-width:768px){
+  .work-head{flex-direction:row;align-items:flex-end;justify-content:space-between}
+  .tabs{margin:0;padding:4px;border:1px solid var(--hixz-border);border-radius:50px;background:var(--hixz-panel)}
+  .snap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:20px 0 0;padding:0;overflow:visible}
+  .photos{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .projects{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+}
+</style>
+<section id="work" class="sec">
+  <div class="wrap">
+    <div class="work-head">
+      <div>
+        <p class="lbl">Selected work</p>
+        <h2 class="hd h2">Made for real businesses</h2>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Filter work">
+        <button role="tab" aria-selected="true" data-filter="all">All<span class="n"></span></button>
+        <button role="tab" aria-selected="false" data-filter="media">Video &amp; Photo Ads<span class="n"></span></button>
+        <button role="tab" aria-selected="false" data-filter="web">Web &amp; CS Projects<span class="n"></span></button>
+      </div>
+    </div>
+
+    <!-- ---- Vertical promo videos (9:16) ---- -->
+    <div data-group="video" class="grp" style="margin-top:48px">
+      <div class="row"><h3 class="hd h3">Promo edits</h3><span class="small soft">30–60s vertical · tap for sound</span></div>
+      <div class="snap">
+        <!-- SWAP: video 1 — assets/video1.mp4 (+ optional assets/video1-poster.jpg). Edit title, client and length below. -->
+        <article class="card" data-item>
+          <button type="button" style="display:block;width:100%" data-video="assets/video1.mp4" data-title="Beachfront restaurant — menu launch">
+            <div class="media vmedia" data-src="assets/video1.mp4" data-kind="video">
+              <video class="inview" muted loop playsinline preload="metadata" poster="assets/video1-poster.jpg"><source src="assets/video1.mp4" type="video/mp4"></video>
+              <span class="chip">0:45</span><span class="play"><svg class="ic"><use href="#i-play"/></svg></span>
+            </div>
+          </button>
+          <h4 class="vt">Beachfront restaurant — menu launch</h4>
+          <p class="lbl vs">Food promo · Reels &amp; TikTok</p>
+        </article>
+        <!-- SWAP: video 2 — assets/video2.mp4 -->
+        <article class="card" data-item>
+          <button type="button" style="display:block;width:100%" data-video="assets/video2.mp4" data-title="Boutique venue — weekend teaser">
+            <div class="media vmedia" data-src="assets/video2.mp4" data-kind="video">
+              <video class="inview" muted loop playsinline preload="metadata" poster="assets/video2-poster.jpg"><source src="assets/video2.mp4" type="video/mp4"></video>
+              <span class="chip">0:30</span><span class="play"><svg class="ic"><use href="#i-play"/></svg></span>
+            </div>
+          </button>
+          <h4 class="vt">Boutique venue — weekend teaser</h4>
+          <p class="lbl vs">Venue promo · Instagram Reels</p>
+        </article>
+        <!-- SWAP: video 3 — assets/video3.mp4 -->
+        <article class="card" data-item>
+          <button type="button" style="display:block;width:100%" data-video="assets/video3.mp4" data-title="HIXZ — guided hike promo">
+            <div class="media vmedia" data-src="assets/video3.mp4" data-kind="video">
+              <video class="inview" muted loop playsinline preload="metadata" poster="assets/video3-poster.jpg"><source src="assets/video3.mp4" type="video/mp4"></video>
+              <span class="chip">1:00</span><span class="play"><svg class="ic"><use href="#i-play"/></svg></span>
+            </div>
+          </button>
+          <h4 class="vt">HIXZ — guided hike promo</h4>
+          <p class="lbl vs">Brand promo · TikTok &amp; Shorts</p>
+        </article>
+      </div>
+      <p class="small soft" style="margin-top:16px;opacity:.7">Sample titles — replace with your real clients.</p>
+    </div>
+
+    <!-- ---- Photography (photo viewer) ---- -->
+    <div data-group="photo" class="grp">
+      <div class="row"><h3 class="hd h3">Photography</h3><span class="small soft">Adventure · portrait · landscape</span></div>
+      <!-- Photos are built from the PHOTOS list at the bottom of this file -->
+      <div class="photos" id="photos"></div>
+      <button type="button" class="btn btn-g more" id="morePhotos" aria-controls="photos" aria-expanded="false"></button>
+    </div>
+
+    <!-- ---- Web & CS projects ---- -->
+    <div data-group="web" class="grp">
+      <div class="row"><h3 class="hd h3">Web &amp; CS projects</h3><a data-link="github" class="link small">All on GitHub →</a></div>
+      <div class="projects">
+        <!-- SWAP: project 1 — add the repo URL if it's public -->
+        <article class="card-p pj" data-item>
+          <p class="lbl">Live business site</p>
+          <h4 class="hd">HIXZ booking website</h4>
+          <p class="d soft"><b>A new hiking business</b> needed tourists to find, trust and book tours without paying a booking platform. I built a static site with hike cards, trail videos, a WhatsApp booking flow and an online waiver, hosted free on GitHub Pages.</p>
+          <ul class="tags"><li class="tag">HTML</li><li class="tag">CSS</li><li class="tag">JavaScript</li><li class="tag">GitHub Pages</li><li class="tag">AI-assisted</li></ul>
+          <div class="acts">
+            <a href="https://hixzofficial.com" target="_blank" rel="noopener" class="btn btn-p btn-sm">Live demo</a>
+            <a href="#" class="btn btn-g btn-sm">GitHub</a><!-- SWAP: repo URL -->
+          </div>
+        </article>
+        <!-- SWAP: project 2 — replace everything in this card with a real project, or delete the whole <article> -->
+        <article class="card-p pj sample" data-item>
+          <p class="lbl">Sample — replace with a real project</p>
+          <h4 class="hd">One-page site for a local shop</h4>
+          <p class="d soft"><b>Many small businesses</b> only have an Instagram page, so customers can't find hours, prices or directions fast. A mobile-first one-pager with a menu, map link and WhatsApp button fixes that in a weekend.</p>
+          <ul class="tags"><li class="tag">HTML</li><li class="tag">CSS</li><li class="tag">JavaScript</li></ul>
+          <div class="acts">
+            <a href="#" class="btn btn-p btn-sm">Live demo</a><!-- SWAP -->
+            <a href="#" class="btn btn-g btn-sm">GitHub</a><!-- SWAP -->
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CREDENTIALS & EXPERIENCE ============ -->
+<style>
+#experience{background:linear-gradient(180deg,var(--hixz-deep),var(--hixz-slate))}
+.exp{display:grid;gap:16px;margin-top:40px}
+.exp article{display:flex;flex-direction:column;padding:24px}
+.exp h3{margin-top:12px;font-size:18px}
+.exp .d{margin-top:12px;font-size:15px;line-height:1.65}
+.list{display:grid;gap:8px;margin-top:16px;padding-top:16px;border-top:1px solid var(--hixz-border);font-size:15px}
+.certs{margin-top:16px;border-top:1px solid var(--hixz-border);font-size:15px}
+.certs li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--hixz-border)}
+.exp .link{min-height:44px;margin-top:auto;padding-top:20px}
+@media(min-width:768px){.exp{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}}
+</style>
+<section id="experience" class="sec">
+  <div class="wrap">
+    <p class="lbl">Experience &amp; credentials</p>
+    <h2 class="hd h2">Camera, timeline and code</h2>
+    <div class="exp">
+      <article class="card-p">
+        <p class="lbl">Founder</p>
+        <h3 class="hd">HIXZ Digital Media</h3>
+        <p class="d soft">Short-form promo ads and commercial photography for local businesses, built on running my own 15K+ TikTok audience.</p>
+        <ul class="list"><li>Vertical promo edits, 30–60s</li><li>Food, venue &amp; lifestyle photography</li><li>Cut for TikTok, Reels &amp; Shorts</li></ul>
+      </article>
+      <article class="card-p">
+        <p class="lbl">Builder</p>
+        <h3 class="hd">Computer Science &amp; Web Dev</h3>
+        <p class="d soft">GitHub builds, hand-written HTML/CSS/JS and AI-assisted workflows that ship fast without cutting corners.</p>
+        <ul class="list"><li>Static sites on GitHub Pages</li><li>HTML, CSS &amp; JavaScript</li><li>Claude, ChatGPT &amp; Gemini workflows</li></ul>
+      </article>
+      <article class="card-p">
+        <p class="lbl">Verified</p>
+        <h3 class="hd">Certificates</h3>
+        <!-- SWAP: list each certificate by its exact name; add more <li> rows as needed -->
+        <ul class="certs">
+          <li><span>Google AI Certificate</span><span class="soft">Coursera</span></li>
+          <li><span>Red Cross First Aid</span><span class="soft">Medical</span></li>
+        </ul>
+        <a data-link="linkedin" class="link">View on LinkedIn <svg class="ic"><use href="#i-arrow"/></svg></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<style>
+.contact-grid{display:grid;gap:12px;margin-top:40px}
+.cbox{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;padding:20px}
+.cbox .big{display:block;margin-top:8px;font-size:19px;font-weight:600;overflow-wrap:anywhere}
+.copy-i{display:grid;place-items:center;width:44px;height:44px;flex:none;border-radius:50%;background:var(--hixz-deep)}
+button.cbox:hover{border-color:var(--hixz-accent)}
+button.cbox:hover .copy-i{background:var(--hixz-accent)}
+.wa{border-radius:12px;background:var(--hixz-accent);box-shadow:0 8px 24px var(--hixz-glow)}
+.wa:hover{background:var(--hixz-accent-hover)}
+.wa .k{font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.2em;opacity:.85}
+.wa .big{font-family:var(--font-heading);font-weight:400;text-transform:uppercase;letter-spacing:1px}
+.socials{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px;font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:1.5px}
+.socials a{display:flex;align-items:center;justify-content:space-between;min-height:52px;padding:0 16px}
+.socials a:hover{border-color:var(--hixz-accent);color:var(--hixz-accent-light)}
+.socials .ic{color:var(--hixz-accent)}
+.socials li:last-child{grid-column:span 2}
+@media(min-width:640px){.socials{grid-template-columns:repeat(5,minmax(0,1fr))}.socials li:last-child{grid-column:auto}}
+@media(min-width:768px){.contact-grid{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}.cbox{padding:24px}.cbox .big{font-size:22px}}
+</style>
+<section id="contact" class="sec">
+  <div class="wrap">
+    <p class="lbl">Contact</p>
+    <h2 class="hd h2" style="max-width:48rem">Need a promo, photos or a website? <span style="color:var(--hixz-accent)">Let's talk.</span></h2>
+    <div class="contact-grid">
+      <button type="button" data-copy-email class="card-p cbox">
+        <span><span class="lbl">Email · tap to copy</span><span data-email class="big"></span></span>
+        <span class="copy-i"><svg class="ic"><use href="#i-copy"/></svg></span>
+      </button>
+      <a data-link="whatsapp" class="cbox wa">
+        <span><span class="k">Fastest reply</span><span class="big">WhatsApp me</span></span>
+        <svg class="ic" style="width:28px;height:28px"><use href="#i-chat"/></svg>
+      </a>
+    </div>
+    <ul class="socials">
+      <li><a data-link="tiktok" class="card-p">TikTok <svg class="ic"><use href="#i-arrow"/></svg></a></li>
+      <li><a data-link="instagram" class="card-p">Instagram <svg class="ic"><use href="#i-arrow"/></svg></a></li>
+      <li><a data-link="youtube" class="card-p">YouTube <svg class="ic"><use href="#i-arrow"/></svg></a></li>
+      <li><a data-link="github" class="card-p">GitHub <svg class="ic"><use href="#i-arrow"/></svg></a></li>
+      <li><a data-link="linkedin" class="card-p">LinkedIn <svg class="ic"><use href="#i-arrow"/></svg></a></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER + MOBILE CONTACT BAR ============ -->
+<style>
+.foot{padding-bottom:96px;border-top:1px solid var(--hixz-border);background:var(--hixz-panel)}
+.foot .wrap{display:flex;flex-direction:column;gap:8px;padding-top:32px;padding-bottom:32px;font-size:13px;color:var(--hixz-text-soft)}
+.foot a:hover{color:var(--hixz-accent-light)}
+.cbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:6px;padding:6px;border:1px solid var(--hixz-border);border-radius:50px;background:rgba(5,10,6,.97)}
+.cbar.off{visibility:hidden}
+.cbar>*{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;border-radius:50px;font-weight:700;font-size:12px;line-height:1;text-transform:uppercase;letter-spacing:1px}
+.cbar .go{background:var(--hixz-accent)}
+@media(min-width:640px){.foot .wrap{flex-direction:row;justify-content:space-between}}
+@media(min-width:768px){.foot{padding-bottom:0}.cbar{display:none}}
+</style>
+<footer class="foot">
+  <div class="wrap">
+    <p>© <span id="year">2026</span> Marnix van Pelt · Aruba</p>
+    <p><a data-link="website">hixzofficial.com</a> · @hixzofficial</p>
+  </div>
+</footer>
+<nav class="cbar" aria-label="Quick contact">
+  <button type="button" data-copy-email><svg class="ic"><use href="#i-copy"/></svg>Email</button>
+  <a data-link="whatsapp" class="go"><svg class="ic"><use href="#i-chat"/></svg>WhatsApp</a>
+  <a data-link="instagram">Instagram</a>
+</nav>
+
+<!-- ============ VIDEO PLAYER & PHOTO VIEWER ============ -->
+<style>
+.modal{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;background:var(--hixz-panel)}
+.mbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 12px 10px 20px;font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:1.5px;color:var(--hixz-text-soft)}
+.mbar span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.mbtn{display:grid;place-items:center;width:44px;height:44px;flex:none;border-radius:50%;background:var(--hixz-deep);color:var(--hixz-text)}
+.mbtn:hover{background:var(--hixz-accent)}
+.vbox{width:min(92vw,calc(78vh*9/16));aspect-ratio:9/16;margin:auto;border-radius:12px;background:#000}
+.vbox>video{object-fit:contain}
+.lbtrack{flex:1;min-height:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.lbtrack::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;height:100%;padding:8px 16px;scroll-snap-align:center;display:grid;place-items:center}
+.slide .media{width:min(100%,960px);height:100%;max-height:80vh;border-radius:12px;background:transparent}
+.slide .media>img{object-fit:contain}
+.lbnav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 16px 20px}
+.lbnav p{text-align:center;font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:1.5px}
+.toast{position:fixed;left:50%;top:80px;z-index:70;transform:translateX(-50%);padding:12px 20px;border-radius:50px;background:var(--hixz-accent);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:1.5px;pointer-events:none}
+</style>
+<div id="vmodal" class="modal" hidden role="dialog" aria-modal="true" aria-label="Video player">
+  <div class="mbar"><span id="vtitle"></span><button type="button" class="mbtn" data-close aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button></div>
+  <div class="media vbox" id="vbox" data-src="" data-kind="video"><video id="vplayer" controls playsinline></video></div>
+  <div style="height:32px"></div>
+</div>
+<div id="lightbox" class="modal" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <div class="mbar"><span id="lbcount"></span><button type="button" class="mbtn" data-close aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button></div>
+  <div class="lbtrack" id="lbtrack"></div>
+  <div class="lbnav">
+    <button type="button" class="mbtn" id="lbprev" aria-label="Previous photo"><svg class="ic"><use href="#i-left"/></svg></button>
+    <p id="lbcap"></p>
+    <button type="button" class="mbtn" id="lbnext" aria-label="Next photo"><svg class="ic"><use href="#i-right"/></svg></button>
+  </div>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+{
+  // ===================== SWAP: your contact details =====================
+  // Everything on the page (buttons, bar, footer) reads from here.
+  const CONFIG = {
+    email:     'bookhixz@gmail.com',   // SWAP if you want a personal address
+    whatsapp:  '2970000000',           // SWAP: country code + number, digits only (Aruba = 297)
+    tiktok:    'https://www.tiktok.com/@hixzofficial',
+    instagram: 'https://www.instagram.com/hixzofficial',
+    youtube:   'https://www.youtube.com/@hixzofficial',
+    github:    'https://github.com/Miernixmarnix',
+    linkedin:  'https://www.linkedin.com/in/marnix-van-pelt-873645401/',
+    website:   'https://hixzofficial.com'
+  };
+  // =====================================================================
+
+  // ===================== SWAP: your photos =====================
+  // Order = order on the page. The first FEATURED photos show by default; the rest open with "See more".
+  // Each photo needs two files in assets/photos/: name-sm.jpg (grid) and name.jpg (full size).
+  const FEATURED = 3;
+  const PHOTOS = [
+    { name: 'trail-crew',            caption: 'On the trail',                    alt: 'Three hikers talking on a cactus-lined trail' },
+    { name: 'natural-bridge-sunset', caption: 'Sunset · Natural Bridge',          alt: 'Sun setting over waves crashing into a split cliff' },
+    { name: 'cave-shoot',            caption: 'Behind the scenes · cave shoot',   alt: 'Photographers shooting a model under light falling into a cave' },
+    { name: 'sea-arch',              caption: 'Sea arch',                         alt: 'Turquoise water seen through a rock arch' },
+    { name: 'cave-light',            caption: 'Cave portrait · one light',        alt: 'Hiker lit by a single light in a dark cave' },
+    { name: 'portrait-hood',         caption: 'Portrait · golden rocks',          alt: 'Hooded hiker looking into the light in front of golden rocks' },
+    { name: 'cliff-crew',            caption: 'Crew on the cliff edge',           alt: 'Four hikers posing on a cliff above the ocean' },
+    { name: 'utv-convoy',            caption: 'UTV convoy',                       alt: 'A line of off-road buggies kicking up dust on a red dirt track' },
+    { name: 'portrait-beach',        caption: 'Portrait · beach cliffs',          alt: 'Portrait of a swimmer in a pink shirt in the shade of beach rocks' },
+    { name: 'rope-climb',            caption: 'Rope climb',                       alt: 'Hiker pulling himself up a rope from a sand dune' },
+    { name: 'north-coast',           caption: 'North coast',                      alt: 'Hiker out of focus in front of a wide rugged coastline' },
+    { name: 'beach-run',             caption: 'Beach run',                        alt: 'Hiker running along the shoreline next to turquoise water' }
+  ];
+  // ==============================================================
+
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+
+  // --- Build the photo grid from PHOTOS ---
+  const grid = $('#photos'), more = $('#morePhotos'), extraCount = PHOTOS.length - FEATURED;
+  PHOTOS.forEach((p, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'card' + (i >= FEATURED ? ' extra' : '');
+    b.dataset.item = ''; b.dataset.photo = ''; b.dataset.caption = p.caption; b.dataset.full = `assets/photos/${p.name}.jpg`;
+    const m = document.createElement('div'); m.className = 'media'; m.dataset.src = `assets/photos/${p.name}-sm.jpg`; m.dataset.kind = 'photo';
+    const img = document.createElement('img'); img.alt = p.alt; img.decoding = 'async'; img.loading = 'lazy';
+    if (i < FEATURED) img.src = m.dataset.src; else img.dataset.later = m.dataset.src;   // hidden photos load only after "See more"
+    const cap = document.createElement('span'); cap.className = 'cap'; cap.textContent = p.caption;
+    m.append(img, cap); b.appendChild(m); grid.appendChild(b);
+  });
+  const moreLabel = open => more.textContent = open ? 'Show fewer photos' : `See ${extraCount} more photos`;
+  if (extraCount > 0) moreLabel(false); else more.hidden = true;
+  more.addEventListener('click', () => {
+    const open = grid.classList.toggle('open');
+    if (open) grid.querySelectorAll('img[data-later]').forEach(img => { img.src = img.dataset.later; img.removeAttribute('data-later'); });
+    else grid.scrollIntoView({ block: 'start' });
+    more.setAttribute('aria-expanded', String(open)); moreLabel(open);
+  });
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // --- Links from CONFIG ---
+  const waText = encodeURIComponent("Hi Marnix, I saw your portfolio and I'd like to talk about a project.");
+  const hrefs = { ...CONFIG, whatsapp: `https://wa.me/${CONFIG.whatsapp}?text=${waText}` };
+  $$('[data-link]').forEach(a => { const h = hrefs[a.dataset.link]; if (h) { a.href = h; a.target = '_blank'; a.rel = 'noopener'; } });
+  $$('[data-email]').forEach(el => el.textContent = CONFIG.email);
+  $('#year').textContent = new Date().getFullYear();
+
+  // --- Copy email ---
+  const toast = $('#toast'); let tt;
+  const say = msg => { toast.textContent = msg; toast.hidden = false; clearTimeout(tt); tt = setTimeout(() => toast.hidden = true, 1800); };
+  async function copyEmail() {
+    try { await navigator.clipboard.writeText(CONFIG.email); say('Email copied'); }
+    catch (e) {
+      const t = document.createElement('textarea'); t.value = CONFIG.email; t.style.position = 'fixed'; t.style.opacity = 0;
+      document.body.appendChild(t); t.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e2) {}
+      t.remove(); say(ok ? 'Email copied' : CONFIG.email);
+    }
+  }
+  $$('[data-copy-email]').forEach(b => b.addEventListener('click', copyEmail));
+
+  // --- Photo viewer slides (full-size images load only around the one being viewed) ---
+  const photos = $$('[data-photo]'), track = $('#lbtrack');
+  photos.forEach(p => {
+    const src = p.dataset.full;
+    const fig = document.createElement('figure'); fig.className = 'slide';
+    const m = document.createElement('div'); m.className = 'media'; m.dataset.src = src; m.dataset.kind = 'photo';
+    const img = document.createElement('img'); img.alt = p.querySelector('img').alt; img.decoding = 'async'; img.dataset.full = src;
+    m.appendChild(img); fig.appendChild(m); track.appendChild(fig);
+  });
+  const slideImgs = [...track.querySelectorAll('img')];
+  const loadSlide = i => { const img = slideImgs[(i + slideImgs.length) % slideImgs.length]; if (img && img.dataset.full) { img.src = img.dataset.full; img.removeAttribute('data-full'); } };
+
+  // --- Placeholders: a missing file shows its path instead of a broken image ---
+  const ICON = k => `<svg class="ic"><use href="#i-${k === 'video' ? 'play' : 'img'}"/></svg>`;
+  $$('.media[data-src]').forEach(m => {
+    const ph = document.createElement('div'); ph.className = 'ph';
+    ph.innerHTML = `${ICON(m.dataset.kind)}<span>Add your file at</span><code></code>`;
+    ph.querySelector('code').textContent = m.dataset.src;
+    m.appendChild(ph);
+    const img = m.querySelector('img'), vid = m.querySelector('video'), s = vid && vid.querySelector('source');
+    if (img) {
+      img.addEventListener('error', () => m.classList.add('is-missing'));
+      img.addEventListener('load', () => m.classList.remove('is-missing'));
+      if (img.getAttribute('src') && img.complete && !img.naturalWidth) m.classList.add('is-missing');
+    }
+    if (s) { s.addEventListener('error', () => m.classList.add('is-missing')); if (vid.networkState === 3) m.classList.add('is-missing'); }
+  });
+
+  // --- Muted loops play only while on screen (saves battery + data) ---
+  if (!reduce) {
+    const vio = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) e.target.play().catch(() => {}); else e.target.pause();
+    }), { threshold: 0.5 });
+    $$('video.inview').forEach(v => vio.observe(v));
+  }
+
+  // --- Filter tabs ---
+  const tabs = $$('[role=tab]'), groups = $$('[data-group]');
+  const SHOW = { all: ['video', 'photo', 'web'], media: ['video', 'photo'], web: ['web'] };
+  const count = f => groups.filter(g => SHOW[f].includes(g.dataset.group)).reduce((n, g) => n + g.querySelectorAll('[data-item]').length, 0);
+  tabs.forEach(t => t.querySelector('.n').textContent = count(t.dataset.filter));
+  function setFilter(f) {
+    tabs.forEach(t => t.setAttribute('aria-selected', String(t.dataset.filter === f)));
+    groups.forEach(g => g.hidden = !SHOW[f].includes(g.dataset.group));
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => setFilter(t.dataset.filter));
+    t.addEventListener('keydown', e => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
+      const n = tabs[(i + d + tabs.length) % tabs.length]; n.focus(); n.click();
+    });
+  });
+  $$('[data-jump]').forEach(a => a.addEventListener('click', () => setFilter(a.dataset.jump)));
+
+  // --- Modals ---
+  const vm = $('#vmodal'), vp = $('#vplayer'), vbox = $('#vbox'), lb = $('#lightbox');
+  let lastFocus = null, open = null, cur = 0;
+  function openModal(m) { lastFocus = document.activeElement; open = m; m.hidden = false; document.documentElement.classList.add('lock'); m.querySelector('[data-close]').focus(); }
+  function closeModal() {
+    if (!open) return; open.hidden = true;
+    if (open === vm) { vp.pause(); vp.removeAttribute('src'); vp.load(); }
+    open = null; document.documentElement.classList.remove('lock'); if (lastFocus) lastFocus.focus();
+  }
+  $$('[data-close]').forEach(b => b.addEventListener('click', closeModal));
+  $$('.modal').forEach(m => m.addEventListener('click', e => { if (e.target === m) closeModal(); }));
+
+  // Video player — opens with sound
+  vp.addEventListener('error', () => { if (vp.getAttribute('src')) vbox.classList.add('is-missing'); });
+  $$('[data-video]').forEach(b => b.addEventListener('click', () => {
+    vbox.classList.remove('is-missing'); vbox.querySelector('.ph code').textContent = b.dataset.video;
+    $('#vtitle').textContent = b.dataset.title || '';
+    vp.src = b.dataset.video; vp.muted = false; openModal(vm); vp.play().catch(() => {});
+  }));
+
+  // Photo viewer — swipe, buttons, arrow keys
+  function sync() {
+    $('#lbcount').textContent = `${cur + 1} / ${photos.length}`; $('#lbcap').textContent = photos[cur].dataset.caption || '';
+    loadSlide(cur); loadSlide(cur + 1); loadSlide(cur - 1);
+  }
+  function go(i, smooth = true) {
+    cur = (i + photos.length) % photos.length;
+    track.scrollTo({ left: cur * track.clientWidth, behavior: smooth && !reduce ? 'smooth' : 'auto' }); sync();
+  }
+  photos.forEach((p, i) => p.addEventListener('click', () => { openModal(lb); go(i, false); }));
+  track.addEventListener('scroll', () => { const i = Math.round(track.scrollLeft / track.clientWidth); if (i !== cur && photos[i]) { cur = i; sync(); } }, { passive: true });
+  $('#lbprev').addEventListener('click', () => go(cur - 1));
+  $('#lbnext').addEventListener('click', () => go(cur + 1));
+  document.addEventListener('keydown', e => {
+    if (!open) return;
+    if (e.key === 'Escape') closeModal();
+    else if (open === lb && e.key === 'ArrowRight') go(cur + 1);
+    else if (open === lb && e.key === 'ArrowLeft') go(cur - 1);
+  });
+
+  // --- Hide the mobile contact bar while the contact section is on screen ---
+  const bar = $('.cbar');
+  new IntersectionObserver(([e]) => bar.classList.toggle('off', e.isIntersecting), { threshold: 0.15 }).observe($('#contact'));
+}
+</script>
+</body>
+</html>
